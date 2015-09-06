@@ -1,5 +1,3 @@
-# Hooking in the properties resolver subsystem
-
 There are two ways in which the properties resolver can be used.
 
 * Via a castle installer as a kernel subsystem (**recommended**)
