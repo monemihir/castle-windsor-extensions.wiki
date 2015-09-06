@@ -5,7 +5,7 @@ There are two ways in which the properties resolver can be used.
 
 ### Castle properties xml configuration file
 
-```
+```xml
 <castle>
     <properties>
         <strParam>my string</strParam>
@@ -22,7 +22,7 @@ There are two ways in which the properties resolver can be used.
 
 ### Our entity class to instantiate
 
-```
+```csharp
 public class MyClass 
 {
     public MyClass(string strParam, double dblParam, int[] arrParam) 
@@ -35,7 +35,7 @@ public class MyClass
 ### Method 1: Via a castle installer as a kernel subsystem
 The advantage of using this method is that you can get the mechanism hooked in as a kernel subsystem enabling you to reuse the generated properties resolver instance across the entire windsor container rather than having to create one on the fly each time across all the installers/facilities et.al.
 
-```
+```csharp
 // usings excluded for brevity
 
 // a default castle installer to hook up the properties resolver subsystem
@@ -125,7 +125,7 @@ public class MyMainClass
 
 ### Method 2: As a stand alone properties resolver
 
-```
+```csharp
 public class MyMainClass
 {
     public void MyMainMethod()
