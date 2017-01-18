@@ -1,6 +1,7 @@
 There are two ways in which the properties resolver can be used.
 
-* Via a castle installer as a kernel subsystem (**recommended**)
+* Using a special **IWindsorContainer** implementation (**recommended**)
+* Via a castle installer as a kernel subsystem
 * As a stand alone properties resolver
 
 ### Castle properties xml configuration file
@@ -32,7 +33,24 @@ public class MyClass
 }
 ```
 
-### Method 1: Via a castle installer as a kernel subsystem
+### Method 1: Using a special **IWindsorContainer** implementation
+You can take advantage of the inbuilt special implementation of **IWindsorContainer** which sets up the properties resolver for you automatically. This is the recommended and also the simplest way of initializing the resolver.
+
+```csharp
+// usings excluded for brevity
+
+// your main method
+public void MainMethod() {
+    string configFile = "[path to config file]";
+
+    IWindsorContainer container = PropertyResolvingWindsorContainer(configFile);
+    // and that's it!
+
+}
+
+```
+
+### Method 2: Via a castle installer as a kernel subsystem
 The advantage of using this method is that you can get the mechanism hooked in as a kernel subsystem enabling you to reuse the generated properties resolver instance across the entire windsor container rather than having to create one on the fly each time across all the installers/facilities et.al.
 
 ```csharp
@@ -123,7 +141,7 @@ public class MyMainClass
 }
 ```
 
-### Method 2: As a stand alone properties resolver
+### Method 3: As a stand alone properties resolver
 
 ```csharp
 public class MyMainClass
